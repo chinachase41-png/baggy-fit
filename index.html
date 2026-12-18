@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAGGY FIT</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;color:#111}
+nav{background:#000;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;position:sticky;top:0;z-index:99}
+nav b{font-size:22px;letter-spacing:3px}
+.hero{background:#111;color:#fff;text-align:center;padding:65px 20px}
+.hero h1{font-size:50px;letter-spacing:6px}
+.hero p{color:#bbb;margin-top:10px}
+.filters{text-align:center;padding:22px}
+button{background:#000;color:#fff;border:0;padding:11px 18px;border-radius:25px;cursor:pointer;margin:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1250px;margin:auto;padding:0 5% 40px}
+.card{background:#fff;border-radius:16px;overflow:hidden;text-align:center;padding-bottom:16px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.card img{width:100%;height:330px;object-fit:cover}
+.card h3{margin:14px 8px 6px}
+.price{font-size:20px;font-weight:bold;margin:8px}
+select{padding:8px;border-radius:8px;margin-bottom:10px}
+.cart{background:#fff;max-width:700px;margin:0 auto 40px;padding:22px;border-radius:16px;text-align:center}
+footer{background:#000;color:#fff;text-align:center;padding:25px}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 22px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:999}
+</style>
+</head>
+<body>
+
+<nav><b>BAGGY FIT</b><span>Cart: <span id="count">0</span></span></nav>
+
+<section class="hero">
+<h1>BAGGY FIT</h1>
+<p>baggy_fit.clothing | Oversized Streetwear</p>
+<p>Har Product Sirf Rs. 2,500</p>
+</section>
+
+<div class="filters">
+<button onclick="show('all')">All</button>
+<button onclick="show('shirt')">T-Shirts</button>
+<button onclick="show('polo')">Polos</button>
+<button onclick="show('trouser')">Trousers</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="cart">
+<h2>Your Cart</h2>
+<div id="items">Cart khali hai</div>
+<h3 id="total"></h3>
+<button onclick="order()">Order on WhatsApp</button>
+</div>
+
+<footer>BAGGY FIT © 2026 | Cash on Delivery Available</footer>
+
+<a class="wa" href="https://wa.me/923700961303?text=Assalamualaikum,%20mujhe%20BAGGY%20FIT%20se%20order%20karna%20hai" target="_blank">WhatsApp Order</a>
+
+<script>
+const products=[
+["Acid Wash T-Shirt","shirt",1],
+["Maroon Henley","shirt",2],
+["Cream Henley","shirt",3],
+["Grey Henley","shirt",4],
+["Pink Henley","shirt",5],
+["Black Henley","shirt",6],
+["Green Henley","shirt",7],
+["Cream Polo","polo",8],
+["Maroon Polo","polo",9],
+["Move Ahead Grey Polo","polo",10],
+["STWD Cream Polo","polo",11],
+["Lightning Trouser","trouser",12],
+["Chain Trouser","trouser",13],
+["Cross Trouser","trouser",14],
+["Sword Trouser","trouser",15],
+["Gothic Thorn Trouser","trouser",16]
+];
+
+let cart=[];
+
+function show(cat){
+document.getElementById("grid").innerHTML=
+products.filter(p=>cat=="all"||p[1]==cat).map(p=>`
+<div class="card">
+<img src="${p[2]}.jpg">
+<h3>${p[0]}</h3>
+<div class="price">Rs. 2,500</div>
+<select id="s${p[2]}">
+<option>S</option><option>M</option><option>L</option><option>XL</option>
+</select><br>
+<button onclick="add('${p[0]}',${p[2]})">Add to Cart</button>
+</div>`).join("");
+}
+
+function add(name,id){
+let size=document.getElementById("s"+id).value;
+cart.push(name+" ("+size+") - Rs. 2500");
+document.getElementById("count").innerText=cart.length;
+document.getElementById("items").innerHTML=cart.join("<br>");
+document.getElementById("total").innerText="Total: Rs. "+(cart.length*2500).toLocaleString();
+}
+
+function order(){
+if(cart.length==0){
+window.open("https://wa.me/923700961303?text="+encodeURIComponent("Assalamualaikum, mujhe BAGGY FIT se order karna hai"));
+return;
+}
+let msg="Assalamualaikum, mujhe order karna hai:\n"+cart.join("\n")+"\nTotal: Rs. "+(cart.length*2500);
+window.open("https://wa.me/923700961303?text="+encodeURIComponent(msg));
+}
+
+show("all");
+</script>
+</body>
+</html>
